@@ -347,6 +347,139 @@
         254 = 3 x 10 = 30 + 1 = 31 google.com
 
 -----------------------------------------------------------------
+=> NAT (Network Address Tranlation)
+    NAT Work on Router device. convert/connect Private IP address to Public IP address.
+
+    eg.
+
+    Home 1
+        https://www.whatismyip.com/
+        +66
+        45.41.104.1
+
+        PC      -> 38.51.130.10      (Public IP)   
+        Laptop  -> 38.51.130.11      (Public IP)
+        Phone   -> 38.51.130.12      (Public IP)
+        TV      -> 38.51.130.13      (Public IP)
+
+    Home 2
+        PC      -> 38.51.130.14      (Public IP)   
+        Laptop  -> 38.51.130.15      (Public IP)
+
+    # With NAT?
+        eg. Many Device needed 1 Public IP.
+
+        Home 1
+        https://www.whatismyip.com/
+
+        PC      -> 192.168.1.100 (Private IP)   -> 38.51.130.10      (Public IP)   
+        Laptop  -> 192.168.1.101 (Private IP)   -> 38.51.130.11      (Public IP)
+        Phone   -> 192.168.1.102 (Private IP)   -> 38.51.130.12      (Public IP)
+        TV      -> 192.168.1.103 (Private IP)   -> 38.51.130.13      (Public IP)
+
+    # How NAT work ?
+        PC 192.168.99.36 (Private IP) request Google
+        
+        Router (NAT)
+
+            Private IP -> Public IP
+            192.168.99.36 -> 74.125.130.102
+
+        -> Request to Google  74.125.130.102:443 (Public IP)
+
+        Source IP           : 192.168.99.36 (Private IP)
+        Source Port         : 54321
+        Destination IP      : 74.125.130.102 (Public IP) Google
+        Destination Port    : 443
+
+        DIA ftth
+
+        # NAT (3 types)
+        (i) Static NAT (One to One)
+        (ii) Dynamic NAT (Many to Many)
+        (iii) PAT / NAT Overload (Many to One)
+
+                Static/Dynamic NAT use IP Address
+                PAT use Port Number
+
+        (i) Static NAT (One to One)
+                1 Private IP <-> 1 Public IP, always connected.
+
+                Internal PC                 Router              Internet
+                192.168.1.10                NAT table           Public IP
+
+                NAT table
+                    Inside Loacal               Inside Global
+                    192.168.1.10                38.51.130.10
+
+                Use for
+                    Web Server
+                    Mail Server
+                    Security Camera / DVR
+
+                ISP -> DTA (static Public IP) -> Router (192.168.1.1) NAT (Port forward()) -> Web Server (192.168.1.10)
+
+        (ii) Dynamic NAT (Many to Many)
+
+                many Private IP <-> many Public IP 
+
+                Internal Network
+                192.168.1.5, 192.168.1.6, 192.168.1.7, 192.168.1.8, 192.168.1.8, 
+
+                Router
+                Public IP:  38.51.130.10,  38.51.130.11,  38.51.130.12
+
+                NAT table Dynamic
+                    Inside Loacal               Inside Global               Timeout
+                    192.168.1.5                38.51.130.10                 00:05
+                    192.168.1.6                38.51.130.11                 00:053
+                    192.168.1.7                38.51.130.12                 00:01
+                    192.168.1.8                0
+                    192.168.1.9                0
+
+                Use for 
+                    ISP
+
+        (iii) PAT (Port Address Translation) / NAT Overload (Many to One)
+                many Private IP <-> 1 Public IP , use Port Number
+
+                Internal Network        
+                192.168.1.10:50000      192.168.1.11:50000      192.168.1.12:50000      192.168.1.13:50000
+
+                Router (PAT - Single Public IP)
+                Public IP: 74.125.130.102:443 (Public IP) Google
+
+                PAT Table 
+                    Inside Loacal       Inside Local Port (Client Os Choose)      Inside Global IP        Inside Global Port (Router Choose)
+                    192.168.1.10        50000                                       38.51.130.10           10001
+                    192.168.1.11        50000                                       38.51.130.10           10002
+                    192.168.1.12        50000                                       38.51.130.10           10003
+                    192.168.1.13        50000                                       38.51.130.10           10004
+
+                Use for
+                    Home Router - Wifi Router
+                    Offie Networks
+
+                Eg:
+                    Home Wifi (Public IP) 38.51.130.10
+
+                    laptop  192.168.1.10:50000 -> 38.51.130.10:10001
+                    phon    192.168.1.11:50000 -> 38.51.130.10:10002
+                    TV      192.168.1.11:50000 -> 38.51.130.10:10002
+
+                Step by Step
+                    1. (Laptop 192.168.1.10:50000) -> https://google.com:443 sed request
+                    2. Router work
+                        Source: 192.168.1.10:50000 -> 38.51.130.10:10001
+                    3. save at NAT Table
+                        192.168.1.10:50000 <-> 38.51.130.10:10001
+                    4. Google reply packet to 38.51.130.10:10001
+                    5. Router check (NAT Table)
+                        38.51.130.10:10001 -> 192.168.1.10:50000
+                    6. show google page to Laptop
+
+-----------------------------------------------------------------
+
 Subnet Mask ဆိုတာဘာလဲ?
 
 Subnet Mask က
@@ -398,3 +531,215 @@ Mask:
 255.255.255.0
 
 ဖြစ်ပါတယ်။
+
+
+--------------------------
+1. PAT ဆိုတာဘာလဲ?
+
+PAT = Port Address Translation
+
+အိမ်ထဲက computer/phone အများကြီးက Public IP တစ်ခုတည်းကို အသုံးပြုပြီး Internet ထွက်နိုင်အောင် Router က IP + Port ကို ပြောင်းပေးတာ ဖြစ်ပါတယ်။
+
+ဥပမာ—
+
+PC 1  ──┐
+PC 2  ──┤
+Phone ──┤── Router ─── Internet
+Laptop ─┘
+
+အိမ်မှာ device 4 ခုရှိပေမယ့် ISP ကပေးထားတဲ့ Public IP က—
+
+203.0.113.10
+
+တစ်ခုတည်းပဲ ဖြစ်နိုင်ပါတယ်။
+
+ဒါကြောင့် Router က Port Number ကိုအသုံးပြုပြီး ဘယ် device က ဘယ် connection လဲ ခွဲခြားပါတယ်။
+
+2. PAT Table
+
+သင်ရေးထားတဲ့ Table ကို ဒီလိုမြင်ပါ။
+
+Inside Local	Inside Local Port	Inside Global IP	Inside Global Port
+192.168.1.10	5000	203.0.113.10	30001
+192.168.1.11	5000	203.0.113.10	30002
+192.168.1.12	5000	203.0.113.10	30003
+
+အရေးကြီးတာက—
+
+Inside Local Port → Client OS ကရွေးတယ်
+Inside Global Port → Router ကရွေးတယ်
+
+ဒါကို example နဲ့ကြည့်ရအောင်။
+
+3. PC က Website ကိုသွားမယ်
+
+PC ရဲ့ IP က
+
+192.168.1.10
+
+Chrome က website တစ်ခုကို request ပို့တယ်။
+
+PC ရဲ့ OS က temporary port တစ်ခုကို ရွေးလိုက်တယ်။
+
+192.168.1.10 : 5000
+
+ဒီမှာ
+
+192.168.1.10
+      ↑
+Inside Local IP
+
+5000
+ ↑
+Inside Local Port
+
+ဒါကြောင့်—
+
+Inside Local
+192.168.1.10 : 5000
+
+ဖြစ်ပါတယ်။
+
+4. Router ရောက်လာပြီ
+
+Router က Internet ဘက်ကိုကြည့်လိုက်တဲ့အခါ Public IP က—
+
+203.0.113.10
+
+ဖြစ်တယ်။
+
+Router က ဒီ connection အတွက် Port တစ်ခုရွေးတယ်။
+
+ဥပမာ—
+
+30001
+
+ဒါဆို Router က—
+
+192.168.1.10:5000
+        ↓
+203.0.113.10:30001
+
+လို့ translate လုပ်ပေးတယ်။
+
+PAT Table မှာ—
+
+Inside Local	Local Port	Inside Global IP	Global Port
+192.168.1.10	5000	203.0.113.10	30001
+5. ဘာကြောင့် Router က Port ကို ပြောင်းရတာလဲ?
+
+ဒီနေရာက PAT ရဲ့ အဓိကအချက်ပါ။
+
+နောက်ထပ် PC တစ်လုံးကလည်း Internet သွားတယ်။
+
+192.168.1.11:5000
+
+သူ့ OS ကလည်း 5000 ကိုရွေးနိုင်တယ်။
+
+ဒါဆို Router က—
+
+192.168.1.11:5000
+        ↓
+203.0.113.10:30002
+
+လို့ ပြောင်းပေးနိုင်တယ်။
+
+Table က—
+
+Inside Local	Local Port	Inside Global IP	Global Port
+192.168.1.10	5000	203.0.113.10	30001
+192.168.1.11	5000	203.0.113.10	30002
+
+သတိထားပါ—
+
+PC နှစ်လုံးရဲ့ Local Port တူနိုင်တယ်။
+
+PC1 → 192.168.1.10:5000
+PC2 → 192.168.1.11:5000
+
+ဒါပေမယ့် Router က Global Port မတူအောင်လုပ်ပေးတယ်။
+
+PC1 → 203.0.113.10:30001
+PC2 → 203.0.113.10:30002
+
+အဲဒီလိုနဲ့ Router က connection နှစ်ခုကို ခွဲသိနိုင်ပါတယ်။
+
+6. "Client OS Choose" ဆိုတာ
+Inside Local Port
+
+Client computer ရဲ့ Operating System က temporary port ကိုရွေးပါတယ်။
+
+ဥပမာ—
+
+Windows
+   ↓
+Chrome
+   ↓
+OS chooses
+   ↓
+Port 5000
+
+အမှန်တကယ်မှာ random/ephemeral port range ထဲက port တစ်ခုဖြစ်တတ်ပါတယ်။ 5000 က နားလည်လွယ်အောင် ဥပမာပေးထားတာပါ။
+
+7. "Router Choose" ဆိုတာ
+
+Router က Internet ဘက်မှာ connection တစ်ခုချင်းစီကို ခွဲခြားနိုင်အောင် Global Port ကို သတ်မှတ်ပေးပါတယ်။
+
+ဥပမာ—
+
+PC1
+192.168.1.10:5000
+       ↓
+Router
+       ↓
+203.0.113.10:30001
+
+နောက်တစ်ခု—
+
+PC2
+192.168.1.11:5000
+       ↓
+Router
+       ↓
+203.0.113.10:30002
+
+ဒါကြောင့် Internet server က reply ပြန်ပို့တဲ့အခါ—
+
+203.0.113.10:30001
+
+ဆိုရင် Router က table ကိုကြည့်ပြီး
+
+192.168.1.10:5000
+
+ဆီ ပြန်ပို့ပေးတယ်။
+
+8. PAT ကို တစ်ကြောင်းတည်းမှတ်ပါ
+
+PAT က Public IP တစ်ခုတည်းကို Device အများကြီး share သုံးနိုင်အောင် Port Number နဲ့ connection တစ်ခုချင်းစီကို ခွဲခြားပေးတဲ့ NAT ဖြစ်ပါတယ်။
+
+အဓိက flow က—
+
+Client OS
+   │
+   │ chooses Local Port
+   ▼
+192.168.1.10:5000
+   │
+   │ Router translates
+   ▼
+203.0.113.10:30001
+   │
+   ▼
+Internet
+
+ပြီးတော့ ပြန်လာတဲ့ packet ကို Router က—
+
+203.0.113.10:30001
+          ↓
+PAT Table
+          ↓
+192.168.1.10:5000
+
+လို့ ပြန်ရှာပြီး PC ကိုပို့ပါတယ်။
+
+အရေးကြီးဆုံးက Inside Local = အိမ်ထဲက private address၊ Inside Global = Internet ပေါ်မှာ ကိုယ်စားပြုတဲ့ public address လို့ အရင်မှတ်ထားပါ။
