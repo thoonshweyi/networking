@@ -477,6 +477,82 @@
                     5. Router check (NAT Table)
                         38.51.130.10:10001 -> 192.168.1.10:50000
                     6. show google page to Laptop
+---------------------------------
+=>Port
+    Port Number = 16 bits = 2^16 = 655,36
+
+    Port 0 (reserved)
+    Usable ports = 65536 - 1 = 65,535
+    Port Range = 1 to 65,535
+
+    IANA Standard (Internet Assigned Numbers Authority)
+        3 types =   (i)       0 to 1,023 -> Well-Known Ports
+                    (ii) 1,024 to 49,151 -> Registered Ports
+                    (iii) 49,152 to 65,535 -> Dynamic Ports / Private Ports
+
+                    (i) Port 0 to 1,023 = System / Well-Known Port (1024)
+                        80 http
+                        443 https 
+                        22  SSH
+
+                    (ii) Port 1,024 to 49,151 -> Registered Ports
+                            
+                        3306 mysql
+                        27017 mongodb
+                        5432 postgreSQL
+
+                    (iii) 49,152 to 65,535 -> Dynamic Ports / Private Ports 
+                        PAT (Dynamic/Ephemeral Port Range)
+                        49,152 - 65,535 = 16,383
+
+        => Port Reuse
+            Time 1 : Laptop -> google.com
+                    192.168.1.10:50000 -> 203.0.113.5:10001
+                    Port (100001)
+
+            Time 2 : Laptop -> google.com
+                    192.168.1.10:50000 -> 203.0.113.5:10001
+                    Port (100001) -> remove (timeout)
+ 
+            Time 3 : Phone -> google.com
+                    192.168.1.25:50000 -> 203.0.113.5:10001
+                    Port (100001) -> remove (timeout)
+                    
+-------------------------------------------------------------------
+=> Private IP, Public IP
+        Private IP                      Public IP
+        Local Network                   Global Unique
+        Internet route (no)             Internet route (yes)
+        Nobody see                      Everybody can see
+        NAT internet                    ISP
+
+
+=> Static IP, Dynamic IP
+        Static IP                       Dynamic IP
+        doesn't change                  can change
+        Manual / Reservation            DHCP / ISP
+        for Server                      for Client
+        expensive                       free
+
+            CCTV
+            Printer
+            Fingerprint
+            Door Access
+            Solar
+-----------------------------------------------------        
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 -----------------------------------------------------------------
 
