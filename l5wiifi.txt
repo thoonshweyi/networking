@@ -1,0 +1,52 @@
+=> Wi-Fi ?
+    Wireless LAN technology.
+    Client connects by: select SSID (Service Set Identifier) -> aitjemtocatopm -> join LAN via radio link 
+    You can connect to AP (Access Point) but have no Internet if WAN/ISP is down.
+
+
+    Frequeycy Bands
+    Band
+    2.4 GHz             Good Range, better wall penetration                         lower speed                     IoT, far areas, legacy devices
+    5 GHz               better throughput                                           Shorer range than 2.4 GHz       Laptop, phone, streaming, office
+    6 GHz               wide channel                                                
+
+
+    Note: Higher frequency can't be always better. 
+        Consider coverage, walls, client capability and local regulations.
+
+------------------------------
+=> Wireless Access Point (AP)
+    Bridges Wi-Fi clients <> Wired LAN (Layer 2)
+    
+    Type 
+        (i) indoor Access Point
+        (ii) Outdoor Access Point
+
+
+    Standlone Access Point Features
+        WAN routing (Ethernet uplink)
+        Wireless Frame <>  Ethernet frames
+
+        wireless name change / password
+        PoE powered (ceiling/wall mount, outdoor)
+        Enterprise APs managed via controller with Cloud
+
+
+    Wifi Router
+        SIM
+        router
+        Access Point
+        Extends
+
+    Wifi Router
+        SIM
+        router
+
+    Wifi Router
+        router
+        Access Point
+        Extends
+
+    Wifi Router
+        router
+        Access Point

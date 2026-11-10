@@ -539,13 +539,96 @@
             Fingerprint
             Door Access
             Solar
+
+
+
+        Private IP = Static (Or) Dynamic
+        Public IP = St atic (Or) Dynamic
+-----------------------------------------------------        
+=> Loopback , localhost & Bind Address
+    Loopback Address (Doesn't reach to internet route and Router as well)
+        IPv4 = 127.0.0.1             (localhost)
+        IpV6 = ::1
+
+        laravel :8000
+        reactjs :5173
+        nodejs  :3000
+
+        http://127.0.0.1
+
+        localhost is hostname
+            http://localhost
+
+        Bind Address
+            0.0.0.0
+            
+            server.listen(3000,"0.0.0.0"): This tells the server to listen on port 3000 across all available local IPv4 interfaces, including loopback and LAN interface.
+
+-----------------------------------------------------        
+=> DHCP (Dynamic Host Configuration Protocol)
+    DHCP is a network protocol that automatically provides network Configuration to devices such as computers, phones and smart/andriod/TV.
+
+    DHCP will provides
+        IP Address
+        Subnet Mask
+        Default Gateway
+        DNS Server
+        Lease Time
+
+        win+r = ncpa.cpl
+
+-----------------------------------------------------        
+=> Default Gateway
+
+    # Without Default Gateway,
+    In a tlypical network, a PC without a "Default Gateway" can communication with devices on it slocal subnet but cannot reach teh Internet.
+
+    192.168.1.1
+
+    Internet ယူတဲ့ Source ကိုထည့်ပေးရမယ်။
+
+    click default Gateway
+        Window: ipconfig
+        Linux: ip route
 -----------------------------------------------------        
 
+=> MAC Address (Media Access Control) (Layer 2)
 
+    Factory Assigned by manufacturer -> globally Unique
 
+    Size: 48bit (6 byte) 8bit x 6 bytes = 48 bit
 
+    eg: E4:6F:l3:AB:DA:23
 
+    Use by Switch to forward frames within a Local Network.
 
+    OUI = Organizationally Unique Identifier (24 bit)                   Device ID (24bit)
+    Intel, Cisco, Apple, Tplink....
+    Vendors                                                             uniqu per device
+    E4:6F:l3                                                            AB:DA:23
+
+    # Linux
+    ip neigh    
+
+    192.168.88.196
+    E4:6F:l3:AB:DA:23
+
+    192.168.88.1
+
+    #Windows
+    
+-------------------------------------------------------
+
+=> ARP (Address Resolution Protocol)
+    ARP maps an IPv4 address to a MAC address on the local network.
+
+    "Who has this IP Address"
+
+    IP Address (Layer 3, Network Layer)     = Logical Address
+    MAC Address (Layer 2, Data Link Layer)  = Physical Address
+
+    ARP is connected with IP Address & MAC Address
+    
 
 
 

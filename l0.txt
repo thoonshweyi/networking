@@ -1,0 +1,11 @@
+=> Check Gateway
+# Linux
+    ip neigh    
+
+    192.168.88.196
+    E4:6F:l3:AB:DA:23
+
+    192.168.88.1
+
+#Windows
+    arp -a
