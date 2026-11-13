@@ -28,8 +28,10 @@
         Wireless Frame <>  Ethernet frames
 
         wireless name change / password
+        Standalone AP does NOT do WAN routing, NAT or firewall
         PoE powered (ceiling/wall mount, outdoor)
         Enterprise APs managed via controller with Cloud
+        Can map Multiple SSID -> VLANs (model-dependent)
 
 
     Wifi Router
@@ -50,3 +52,7 @@
     Wifi Router
         router
         Access Point
+
+
+    Wifi Router
+        router
