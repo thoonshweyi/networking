@@ -34,11 +34,51 @@
         Can map Multiple SSID -> VLANs (model-dependent)
 
 
-    Wifi Router
-        SIM
-        router
-        Access Point
-        Extends
+    Wifi Router (Wifi, Wifi6, Wifi7, Wifi9...)
+        WAN (ONU)
+        LAN
+        SIM                     4G/LTE              5G
+        
+        Mode : SIM
+        Mode : Wireless (ISP)
+        Mode : Access Point
+        Mode : Extends / Repeater
+
+        Added Features: 
+            Media Access (USB/ SD Card)
+            Dual WAN (Load Balance (Failed Over), Combine)
+            SIM + WAN (Load Balance (Failed Over), Combine)
+
+        LAN Port
+            1.5Gbs
+            2Gbs
+            8Gbs
+            10Gbs
+
+        Ask to seller? 
+            5G support?
+
+            WAN port ? 
+                Load Balance ? Combine ? 
+
+            Cloud Manage ?
+
+            Mode ?
+                AP
+                Extends (Mesh)
+
+            Dual Band ? 
+                2.4Ghz 5Ghz (mix)
+
+            Wifi Generation
+                WIFI 6
+                WIFI 7 (region)
+
+            Port 
+                10/100
+                1000 GBs
+
+
 
     Wifi Router
         SIM
@@ -56,3 +96,22 @@
 
     Wifi Router
         router
+
+    Wifi clients bridge    Wire
+-----------------------------------------------------------------------------------
+=> Wifi (Mode)      : Extends / Repeater (Mesh)
+=> Stand Alone      : Extends / Repeater
+
+    Receives existing Wifi wirelessly and re-breadcasts (share radio airtime)
+-----------------------------------------------------------------------------------
+=> Outdoor Access Point (Point to Point)
+    Wireless Bridge
+        Connect wired LANs at two locations via wireless link
+        Point to Point (or) Point to Multi Point
+
+        Use For: Internet, Local Network, CCTV
+
+        Note: Must be Face to Face
+            Clear line of sight
+            Grounding & Lighting protection
+-----------------------------------------------------------------------------------
