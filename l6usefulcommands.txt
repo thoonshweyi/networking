@@ -44,6 +44,10 @@ Windows / MAC / Linux
             valid_lft 85946sec (about 8hours) (default is about 12 hours)
             valid_lft 85249sec
                 is the remaning lease time of the IP (approximately 12 hours)
+                What if 0sec ? 
+                The IP address will lost.
+                The network will be connected.
+                It will try to obtain a new IP.
 
             altname 
                 is other naming aliases of th einterface.
@@ -57,4 +61,186 @@ DHCP
 
     192.168.88.196
     -to detect all ip address used in network
+----------------------------------------------------------------
+# If you are using Docker Image!
+    4: br-dadfa424521: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state Down group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.19.0.1/16 scope host lo
+    valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+    valid_lft forever preferred_lft forever
 
+    Docker is an open platform that helps your package application into isolated environments call 'containers' and run them consistently anywhere.
+----------------------------------------------------------------------------------------------------------
+=> ifconfig         (sudo apt install net-tools)
+
+    ifconfig
+
+    enp0s3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.100.31  netmask 255.255.255.0  broadcast 192.168.100.255
+        inet6 fe80::8489:2c40:7215:4c15  prefixlen 64  scopeid 0x20<link>
+        ether 08:00:27:b0:b5:28  txqueuelen 1000  (Ethernet)
+        RX packets 168927  bytes 225684770 (225.6 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 93520  bytes 8087126 (8.0 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+    lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+            inet 127.0.0.1  netmask 255.0.0.0
+            inet6 ::1  prefixlen 128  scopeid 0x10<host>
+            loop  txqueuelen 1000  (Local Loopback)
+            RX packets 5491  bytes 591987 (591.9 KB)
+            RX errors 0  dropped 0  overruns 0  frame 0
+            TX packets 5491  bytes 591987 (591.9 KB)
+            TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+    Sinc it is RUNNING, the network is fully working
+
+    RX packets 168927  bytes 225684770 (225.6 MB)
+    RX errors 0  dropped 0  overruns 0  frame 0
+
+        RX = Receive ( Download )
+
+        RX packets = a small piece of data sent over the network. (Large data is split into small pieces and send.)
+        RX bytes = Unit of measurement for data amount.
+
+
+    TX packets 93520  bytes 8087126 (8.0 MB)
+    TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+        Tx = Trnasmit ( Upload )
+
+        TX packets = a small piece of data sent over the network. (Large data is split into small pieces and send.)
+        TX bytes = Unit of measurement for data amount.
+
+    Unit                                        Amount
+    1 Byte (B)                                  8 bits
+    1 KB (Kilobyte)                             1024 bytes
+    1 MB (Megabyte)                             1024 KB
+
+    1 x 1024 KB x 1024 bytes = 1048576 bytes
+
+    dropped 145 means that 145 packets were dropped during RX (receiving). But there is nothing to worry about.
+
+    100 files = 1 2 3       10drop 11 12 .... 100 10 
+
+----------------------------------------------------------------------------------------------------------
+=> ip rout
+    ip route is a command used to view and modify the kernel's routing table.
+    it shows the table that defines "which path the data shoud take."
+
+        ip route                        = check routing table
+        ip route show default           = default Gateway
+        ip route get 8.8.8.8            = 8.8.8.8 How's going 8.8.8.8
+    
+        default via 192.168.100.1 dev enp0s3 proto dhcp metric 100 
+        192.168.100.0/24 dev enp0s3 proto kernel scope link src 192.168.100.31 metric 100
+
+
+        default via         = means all data up/down are using this route/NIC. (this is the main toute your internet traffic takes.)
+        192.168.100.1       = Gateway router to go through for this route
+        metric 100          = priority level (lower is higher priority)
+
+        proto scope link    = this network is a directly connected link.
+        proto kernel        = when an IP is assigned to the interface.
+
+----------------------------------------------------------------------------------------------------------
+# 8.8.8.8 ?
+            is the ip address of Google's DNS Server. This is the most famous and most widely used DNS server address in the world.
+
+----------------------------------------------------------------------------------------------------------
+ping
+
+ping 8.8.8.8
+ping -c 5 8.8.8.8
+        This checks whether your internet is working at the IP level.
+
+        Why ?
+            8.8.8.8
+                It's easy to remember
+                Google is alsays online
+                You can test directly with the IP without need DNS
+
+    ping -c 4 8.8.8.8
+    administrator@Thorn-PC:~$ ping 8.8.8.8
+    PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+    64 bytes from 8.8.8.8: icmp_seq=1 ttl=113 time=72.9 ms
+    64 bytes from 8.8.8.8: icmp_seq=2 ttl=113 time=67.1 ms
+    64 bytes from 8.8.8.8: icmp_seq=3 ttl=113 time=65.2 ms
+    64 bytes from 8.8.8.8: icmp_seq=4 ttl=113 time=65.9 ms
+
+ping - 4 google.com
+    administrator@Thorn-PC:~$ ping -c 4 google.com
+    PING google.com (172.253.144.101) 56(84) bytes of data.
+    64 bytes from sn-in-f101.1e100.net (172.253.144.101): icmp_seq=1 ttl=105 time=67.5 ms
+    64 bytes from sn-in-f101.1e100.net (172.253.144.101): icmp_seq=2 ttl=105 time=68.2 ms
+    64 bytes from sn-in-f101.1e100.net (172.253.144.101): icmp_seq=3 ttl=105 time=67.4 ms
+    64 bytes from sn-in-f101.1e100.net (172.253.144.101): icmp_seq=4 ttl=105 time=68.1 ms
+
+    --- google.com ping statistics ---
+    4 packets transmitted, 4 received, 0% packet loss, time 3007ms
+    rtt min/avg/max/mdev = 67.421/67.796/68.196/0.361 ms
+
+=> 64 bytes
+    56 + 8 = 64 bytes
+
+
+=>icmp_seq (Internet Control Message Protocol)
+    Is a network protocol used to send error message and control message within a network.
+
+    It's not used for carrying data. Instead, it's used for testing and notification such as
+        Is the connection working.
+        Can this host be reached?
+
+=> ttl (Time To Live)
+
+    Time To Live shows how many routers the packet passed through.
+    Normally: started between 64 or 128
+
+=> time (Go and Back)
+    Round Trip Time (time taken to send and receive back. show in miliseconds (ms))
+
+--- 8.8.8.8 ping statistics ---
+    4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+    rtt min/avg/max/mdev = 92.229/169.284/222.531/47.815 m
+
+    4 packets transmitted       = 4 packets were sent
+    4 received                  = 4 packets came back
+    0% packet loss              = no packets were lost. meaning the network connection is good.
+    time 3004ms                 = total duraion (about 3 seconds)
+
+    min = shortest rounded-trip 
+    avg = average rounded-trip trip 
+    max = longest rounded-trip trip
+    mdev = variation between times ( mean deviation = the smaller he more stable the connection)
+
+
+
+ping -c 4 192.168.88.1 (Microtik)
+
+
+ping -c 4 192.168.110.1  (Ruiji)
+
+192.168.110.199 (Current Computer)                          192.168.88.199 (other device)
+    ping - 4 192.168.88.199
+
+    
+    Thoon Shwe Yi Kyaw@ThornPC MINGW64 /d/datalandcouses/networkingb1 (main)
+    $ ping 192.168.100.31
+
+        Pinging 192.168.100.31 with 32 bytes of data:
+        Reply from 192.168.100.31: bytes=32 time<1ms TTL=64
+        Reply from 192.168.100.31: bytes=32 time<1ms TTL=64
+        Reply from 192.168.100.31: bytes=32 time<1ms TTL=64
+        Reply from 192.168.100.31: bytes=32 time<1ms TTL=64
+
+        Ping statistics for 192.168.100.31:
+            Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+        Approximate round trip times in milli-seconds:
+            Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+
+    ping -c 4 192.168.110.101
+        not working
+----------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------

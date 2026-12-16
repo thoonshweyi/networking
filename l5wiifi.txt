@@ -44,7 +44,7 @@
         Mode : Access Point
         Mode : Extends / Repeater
 
-        Added Features: 
+        Addon Features: 
             Media Access (USB/ SD Card)
             Dual WAN (Load Balance (Failed Over), Combine)
             SIM + WAN (Load Balance (Failed Over), Combine)
@@ -54,6 +54,8 @@
             2Gbs
             8Gbs
             10Gbs
+
+        AI
 
         Ask to seller? 
             5G support?
