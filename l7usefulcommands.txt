@@ -110,6 +110,107 @@
 
         Authoritative answers can be found from:
 ----------------------------------------------------------------------
+=> DIG (Domain Information Groper)
+    This is a command-line tool for testing and checking DNS (Domain Name System). It's similar to nslookup,
+    but it provides more detailed, more powerful.
+
+    dig google.com
+
+        ; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> google.com
+        ;; global options: +cmd
+        ;; Got answer:
+        ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64768
+        ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+        ;; OPT PSEUDOSECTION:
+        ; EDNS: version: 0, flags:; udp: 65494
+        ;; QUESTION SECTION:
+        ;google.com.   IN A
+
+        ;; ANSWER SECTION:
+        google.com.  300 IN A 142.250.204.238
+
+        ;; Query time: 123 msec
+        ;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+        ;; WHEN: Fri Dec 25 14:58:10 +0630 2026
+        ;; MSG SIZE  rcvd: 55
+
+
+        IN = Internet Class
+        six IPv4 address for google.com (Multiple IPS for load blancing)
+
+        google.com.  300                            IN      A       142.250.204.238
+        ^            ^                              ^       ^           ^
+        Name         TTL (Time to Live = 300s)      CLASS   TYPE        RDATA (Resource Data)
+
+        UDP = User Datagram Protocol
+
+
+    # IPv6 address 
+        dig google.com AAAA
+        dig google.com AAAA +short
+
+
+        ; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> google.com AAAA
+        ;; global options: +cmd
+        ;; Got answer:
+        ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 53424
+        ;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+        ;; OPT PSEUDOSECTION:
+        ; EDNS: version: 0, flags:; udp: 65494
+        ;; QUESTION SECTION:
+        ;google.com. IN AAAA
+
+        ;; ANSWER SECTION:
+        google.com. 300 IN AAAA 2404:6800:4003:c06::71
+        google.com. 300 IN AAAA 2404:6800:4003:c06::65
+        google.com. 300 IN AAAA 2404:6800:4003:c06::8a
+        google.com. 300 IN AAAA 2404:6800:4003:c06::66
+
+        ;; Query time: 52 msec
+        ;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+        ;; WHEN: Fri Dec 25 15:19:26 +0630 2026
+        ;; MSG SIZE rcvd: 151
+
+   # IPv4 address 
+            dig google.com A
+            dig google.com A +short
+
+                ; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> google.com A
+                ;; global options: +cmd
+                ;; Got answer:
+                ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 65337
+                ;; flags: qr rd ra; QUERY: 1, ANSWER: 6, AUTHORITY: 0, ADDITIONAL: 1
+
+                ;; OPT PSEUDOSECTION:
+                ; EDNS: version: 0, flags:; udp: 65494
+                ;; QUESTION SECTION:
+                ;google.com. IN A
+
+                ;; ANSWER SECTION:
+                google.com. 81 IN A 142.250.4.102
+                google.com. 81 IN A 142.250.4.113
+                google.com. 81 IN A 142.250.4.101
+                google.com. 81 IN A 142.250.4.100
+                google.com. 81 IN A 142.250.4.139
+                google.com. 81 IN A 142.250.4.138
+
+                ;; Query time: 40 msec
+                ;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+                ;; WHEN: Fri Dec 25 15:21:14 +0630 2026
+                ;; MSG SIZE rcvd: 135
+
+    # Name server (NS)
+        dig google.com NS
+        dig google.com NS +short
+
+    # Name server (MX)
+        dig google.com MX
+        dig google.com MX +short
+
+    
+----------------------------------------------------------------------
 => whois (suto apt install whois)
     whois google.com
         REDACTED FOR PRIVACY

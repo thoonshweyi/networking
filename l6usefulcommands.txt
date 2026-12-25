@@ -304,3 +304,25 @@ ping -c 4 192.168.110.1  (Ruiji)
         19  * * *
         20  * se-in-f138.1e100.net (142.251.12.138)  74.949 ms *
 ----------------------------------------------------------------------------------------------------------
+=> Tracepath 
+
+    tracepath google.com
+
+        1?: [LOCALHOST] pmtu 1500
+        1: _gateway 9.193ms 
+        1: _gateway 3.751ms 
+        2: ??? 3.893ms asymm 3 
+        3: 103.113.184.128 4.840ms 
+        4: 10.10.197.46 44.998ms 
+        5: ??? 4.224ms 
+        6: 103.96.230.129 92.722ms asymm 8 
+        7: no reply
+        8: no reply
+        9: no reply
+        10: no reply
+        11: no reply
+        12: no reply
+        13: no reply
+        14: no reply
+        15: no reply
+        16: no reply
