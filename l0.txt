@@ -2,12 +2,19 @@
 # Linux
     ip neigh    
 
-    192.168.88.196
-    E4:6F:l3:AB:DA:23
-
-    192.168.88.1
-
     ip addr
     ifconfig
+
+    ip route                        = check routing table
+    ip route show default           = default Gateway
+    ip route get 8.8.8.8            = 8.8.8.8 How's going 8.8.8.8
+
+    traceroute 8.8.8.8
+    traceroute google.com
+
 #Windows
     arp -a
+
+    tracert 8.8.8.8
+    tracert google.com
+--------------------------------

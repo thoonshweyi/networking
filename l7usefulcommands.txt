@@ -1,0 +1,365 @@
+=> nslookup
+    nslookup is a command used to check domain name and DNS records.
+
+    nslookup google.com
+        Server: 127.0.0.53
+        Address: 127.0.0.53#53
+
+        Non-authoritative answer:
+        Name: google.com
+        Address: 142.250.66.142
+        Name: google.com
+        Address: 2404:6800:4016:809::200e
+
+
+    # IP to Domain name (reverse lookup)
+    nslookup 8.8.8.8
+        8.8.8.8.in-addr.arpa name = dns.google.
+        Authoritative answers can be found from:
+
+    38.54.117.158 vps vpn
+    nslookup 38.54.117.158
+        ;; Got SERVFAIL reply from 127.0.0.53
+        ** server can't find 158.117.54.38.in-addr.arpa: SERVFAIL
+
+    nslookup dlt.com
+        Non-authoritative answer:
+        Name: dlt.com
+        Address: 38.54.117.158
+        Name: dlt.com
+        Address: 2404:6800:4016:809::200e
+
+    # IPv4
+        nslookup -type=A google.come
+
+            Non-authoritative answer:
+            Name: google.com
+            Address: 74.125.24.102
+            Name: google.com
+            Address: 74.125.24.100
+            Name: google.com
+            Address: 74.125.24.139
+            Name: google.com
+            Address: 74.125.24.101
+            Name: google.com
+            Address: 74.125.24.113
+            Name: google.com
+            Address: 74.125.24.138
+
+    # IPv6
+        nslookup -type=A google.come
+            Non-authoritative answer:
+            Name: google.com
+            Address: 2404:6800:4003:c06::71
+            Name: google.com
+            Address: 2404:6800:4003:c06::8a
+            Name: google.com
+            Address: 2404:6800:4003:c06::66
+            Name: google.com
+            Address: 2404:6800:4003:c06::64
+
+    # Name server (NS record)
+        nslookup -type=NS google.com
+
+        Server: 127.0.0.53
+        Address: 127.0.0.53#53
+
+        Non-authoritative answer:
+        google.com nameserver = ns4.google.com.
+        google.com nameserver = ns2.google.com.
+        google.com nameserver = ns3.google.com.
+        google.com nameserver = ns1.google.com.
+
+        Authoritative answers can be found from:
+
+
+    # TXT records
+        nslookup -type=TXT google.com
+
+
+        ;; Truncated, retrying in TCP mode.
+        Server: 127.0.0.53
+        Address: 127.0.0.53#53
+
+        Non-authoritative answer:
+        google.com text = "atlassian-domain-verification=qHNgCEzbaPYwr8eufOCc6Uv/U/LU9BegUrQIKi7o3ixJb59FtxML7HPtQLk/WoI/"
+        google.com text = "cisco-ci-domain-verification=47c38bc8c4b74b7233e9053220c1bbe76bcc1cd33c7acf7acd36cd6a5332004b"
+        google.com text = "google-site-verification=4ibFUgB-wXLQ_S7vsXVomSTVamuOXBiVAzpR5IZ87D0"
+        google.com text = "work-accounts-domain-verification=Tcj6JjIMZOw2KsSEw2Nt2rLae89tN6"
+        google.com text = "v=spf1 include:_spf.google.com ~all"
+        google.com text = "MS=E4A68B9AB2BB9670BCE15412F62916164C0B20BB"
+        google.com text = "Z29vZ2xl"
+        google.com text = "docusign=05958488-4752-4ef2-95eb-aa7ba8a3bd0e"
+        google.com text = "onetrust-domain-verification=6d685f1d41a94696ad7ef771f68993e0"
+        google.com text = "arcules-domain-verification=2R4t5G7nI6tRCo61lpxxbLksPYstxhGmtV75cpr8x9K"
+        google.com text = "apple-domain-verification=30afIBcvSuDV2PLX"
+        google.com text = "facebook-domain-verification=22rm551cu4k0ab0bxsw536tlds4h95"
+        google.com text = "globalsign-smime-dv=CDYX+XFHUw2wml6/Gb8+59BsH31KzUr6c1l2BPvqKX8="
+        google.com text = "onetrust-domain-verification=0d477fe608074e6f9c12bca7826035cc"
+
+        Authoritative answers can be found from:
+
+    # Email records 
+        nslookup -type=MX google.com
+
+        Server: 127.0.0.53
+        Address: 127.0.0.53#53
+
+        Non-authoritative answer:
+        google.com mail exchanger = 10 smtp.google.com.
+
+        Authoritative answers can be found from:
+----------------------------------------------------------------------
+=> whois (suto apt install whois)
+    whois google.com
+        REDACTED FOR PRIVACY
+        Registrant State/Province: CA
+        Registrant Postal Code: REDACTED FOR PRIVACY
+        Registrant Country: US
+        Registrant Phone: REDACTED FOR PRIVACY
+        Registrant Email: REDACTED FOR PRIVACY
+        Tech Contact URL: https://domains.markmonitor.com/whois/contact/google.com
+        Registrar Organization: Markmonitor Inc.
+        Registrar Street: 3540 E Longwing Ln
+        Registrar City: Meridian
+        Registrar State/Province: ID
+        Registrar Postal Code: 83646
+        Registrar Country: US
+        Registrar Contact URL: https://www.markmonitor.com/contact-us/
+        Registrar: Markmonitor Inc.
+        Registrar IANA ID: 292
+        Registrar Abuse Contact: https://corp.markmonitor.com/domain/ui/abuse-report
+        Registrar Abuse Contact Phone: +1.2086851750
+        Registrar Abuse Contact Name: Markmonitor Inc.
+        Domain Status: clientUpdateProhibited
+        Domain Status: clientTransferProhibited
+        Domain Status: clientDeleteProhibited
+        Domain Status: serverUpdateProhibited
+        Domain Status: serverTransferProhibited
+        Domain Status: serverDeleteProhibited
+        Name Server: ns1.google.com
+        Name Server: ns2.google.com
+        Name Server: ns3.google.com
+        Name Server: ns4.google.com
+        Name Server Status: active
+        Name Server Last Changed: 2008-06-08T04:46:19.000+00:00 (most recent)
+        DNSSEC: unsigned
+        URL of the ICANN WHOIS Data Problem Reporting System: http://wdprs.internic.net/
+
+
+    whois 38.4.117.158
+
+        administrator@Thorn-PC:~$ whois 38.34.117.158
+
+        #
+        # ARIN WHOIS data and services are subject to the Terms of Use
+        # available at: https://www.arin.net/resources/registry/whois/tou/
+        #
+        # If you see inaccuracies in the results, please report at
+        # https://www.arin.net/resources/registry/whois/inaccuracy_reporting/
+        #
+        # Copyright 1997-2026, American Registry for Internet Numbers, Ltd.
+        #
+
+
+
+        # start
+
+        NetRange:       38.0.0.0 - 38.255.255.255
+        CIDR:           38.0.0.0/8
+        NetName:        COGENT-A
+        NetHandle:      NET-38-0-0-0-1
+        Parent:          ()
+        NetType:        Direct Allocation
+        OriginAS:       
+        Organization:   Cogent Communications, LLC (COGC)
+        RegDate:        1991-04-16
+        Updated:        2025-09-23
+        Ref:            https://rdap.arin.net/registry/ip/38.0.0.0
+
+
+
+        OrgName:        Cogent Communications, LLC
+        OrgId:          COGC
+        Address:        2450 N Street NW
+        City:           Washington
+        StateProv:      DC
+        PostalCode:     20037
+        Country:        US
+        RegDate:        2000-05-30
+        Updated:        2025-09-23
+        Comment:        Geofeed https://geofeed.cogentco.com/geofeed.csv
+        Ref:            https://rdap.arin.net/registry/entity/COGC
+
+        ReferralServer:  rwhois://rwhois.cogentco.com:4321
+
+        OrgAbuseHandle: COGEN-ARIN
+        OrgAbuseName:   Cogent Abuse
+        OrgAbusePhone:  +1-877-875-4311 
+        OrgAbuseEmail:  abuse@cogentco.com
+        OrgAbuseRef:    https://rdap.arin.net/registry/entity/COGEN-ARIN
+
+        OrgNOCHandle: ZC108-ARIN
+        OrgNOCName:   Cogent Communications
+        OrgNOCPhone:  +1-877-875-4311 
+        OrgNOCEmail:  noc@cogentco.com
+        OrgNOCRef:    https://rdap.arin.net/registry/entity/ZC108-ARIN
+
+        OrgTechHandle: IPALL-ARIN
+        OrgTechName:   IP Allocation
+        OrgTechPhone:  +1-877-875-4311 
+        OrgTechEmail:  ipalloc@cogentco.com
+        OrgTechRef:    https://rdap.arin.net/registry/entity/IPALL-ARIN
+
+        # end
+
+
+        # start
+
+        NetRange:       38.34.96.0 - 38.34.127.255
+        CIDR:           38.34.96.0/19
+        NetName:        STARR-CGNT-NET-3
+        NetHandle:      NET-38-34-96-0-1
+        Parent:         COGENT-A (NET-38-0-0-0-1)
+        NetType:        Reallocated
+        OriginAS:       
+        Organization:   Starry, Inc. (STARR-14)
+        RegDate:        2020-09-02
+        Updated:        2020-09-02
+        Ref:            https://rdap.arin.net/registry/ip/38.34.96.0
+
+
+        OrgName:        Starry, Inc.
+        OrgId:          STARR-14
+        Address:        145 Tremont St, Ste 201 #101
+        City:           Boston
+        StateProv:      MA
+        PostalCode:     02111
+        Country:        US
+        RegDate:        2016-06-16
+        Updated:        2025-07-15
+        Ref:            https://rdap.arin.net/registry/entity/STARR-14
+
+
+        OrgAbuseHandle: NOC32570-ARIN
+        OrgAbuseName:   NOC
+        OrgAbusePhone:  +1-617-861-8300 
+        OrgAbuseEmail:  arin@starry.com
+        OrgAbuseRef:    https://rdap.arin.net/registry/entity/NOC32570-ARIN
+
+        OrgTechHandle: NOC32570-ARIN
+        OrgTechName:   NOC
+        OrgTechPhone:  +1-617-861-8300 
+        OrgTechEmail:  arin@starry.com
+        OrgTechRef:    https://rdap.arin.net/registry/entity/NOC32570-ARIN
+
+        # end
+
+
+
+        #
+        # ARIN WHOIS data and services are subject to the Terms of Use
+        # available at: https://www.arin.net/resources/registry/whois/tou/
+        #
+        # If you see inaccuracies in the results, please report at
+        # https://www.arin.net/resources/registry/whois/inaccuracy_reporting/
+        #
+        # Copyright 1997-2026, American Registry for Internet Numbers, Ltd.
+        #
+
+
+
+        Found a referral to rwhois.cogentco.com:4321.
+
+        %rwhois V-1.5:0010b0:00 rwhois.cogentco.com (CGNT rwhoisd 1.2.3)
+        network:ID:NET4-2622600013
+        network:Network-Name:NET4-2622600013
+        network:IP-Network:38.34.96.0/19
+        network:Org-Name:Starry, Inc
+        network:Street-Address:535 SCHERERS COURT
+        network:City:COLUMBUS
+        network:State:OH
+        network:Country:US
+        network:Postal-Code:43085
+        network:Tech-Contact:ZC108-ARIN
+        network:Updated:2025-04-28 19:24:10
+        %ok
+
+    whois mai.com
+        Domain Name: MAI.COM
+        Registry Domain ID: 1522970_DOMAIN_COM-VRSN
+        Registrar WHOIS Server: whois.ename.com
+        Registrar URL: http://www.ename.net
+        Updated Date: 2026-01-04T08:01:07Z
+        Creation Date: 1994-01-31T05:00:00Z
+        Registry Expiry Date: 2027-02-01T05:00:00Z
+        Registrar: eName Technology Co., Ltd.
+        Registrar IANA ID: 1331
+        Registrar Abuse Contact Email: abuse@ename.com
+        Registrar Abuse Contact Phone: 86.4000044400
+        Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited
+        Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+        Name Server: CHAIR.DNSPOD.NET
+        Name Server: RACETRACK.DNSPOD.NET
+        DNSSEC: unsigned
+        URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+        >>> Last update of whois database: 2026-12-25T08:11:24Z <<<
+
+        For more information on Whois status codes, please visit https://icann.org/epp
+
+        NOTICE: The expiration date displayed in this record is the date the
+        registrar's sponsorship of the domain name registration in the registry is
+        currently set to expire. This date does not necessarily reflect the expiration
+        date of the domain name registrant's agreement with the sponsoring
+        registrar.  Users may consult the sponsoring registrar's Whois database to
+        view the registrar's reported date of expiration for this registration.
+
+        TERMS OF USE: You are not authorized to access or query our Whois
+        database through the use of electronic processes that are high-volume and
+        automated except as reasonably necessary to register domain names or
+        modify existing registrations; the Data in VeriSign Global Registry
+        Services' ("VeriSign") Whois database is provided by VeriSign for
+        information purposes only, and to assist persons in obtaining information
+        about or related to a domain name registration record. VeriSign does not
+        guarantee its accuracy. By submitting a Whois query, you agree to abide
+        by the following terms of use: You agree that you may use this Data only
+        for lawful purposes and that under no circumstances will you use this Data
+        to: (1) allow, enable, or otherwise support the transmission of mass
+        unsolicited, commercial advertising or solicitations via e-mail, telephone,
+        or facsimile; or (2) enable high volume, automated, electronic processes
+        that apply to VeriSign (or its computer systems). The compilation,
+        repackaging, dissemination or other use of this Data is expressly
+        prohibited without the prior written consent of VeriSign. You agree not to
+        use electronic processes that are automated and high-volume to access or
+        query the Whois database except as reasonably necessary to register
+        domain names or modify existing registrations. VeriSign reserves the right
+        to restrict your access to the Whois database in its sole discretion to ensure
+        operational stability.  VeriSign may restrict or terminate your access to the
+        Whois database for failure to abide by these terms of use. VeriSign
+        reserves the right to modify these terms at any time.
+
+        The Registry database contains ONLY .COM, .NET, .EDU domains and
+        Registrars.
+        Domain Name: mai.com
+        Registry Domain ID: 1522970_DOMAIN_COM-VRSN
+        Registrar WHOIS Server: whois.ename.com
+        Registrar URL: http://www.ename.net
+        Updated Date: 2026-08-10T06:13:45Z
+        Creation Date: 1994-01-31T05:00:00Z
+        Registrar Registration Expiration Date: 2027-02-01T05:00:00Z
+        Registrar: eName Technology Co.,Ltd.
+        Registrar IANA ID: 1331
+        Registrar Abuse Contact Email: abuse@ename.com
+        Registrar Abuse Contact Phone: +86.4000044400
+        Domain Status: clientDeleteProhibited https://www.icann.org/epp#clientDeleteProhibited
+        Domain Status: clientTransferProhibited https://www.icann.org/epp#clientTransferProhibited
+        Registrant State/Province: ZheJiang
+        Registrant Country: CN
+        Registrant Email: https://whois.ename.net/contact/mai.com
+        Admin Email: https://whois.ename.net/contact/mai.com
+        Tech Email: https://whois.ename.net/contact/mai.com
+        Name Server:racetrack.dnspod.net
+        Name Server:chair.dnspod.net
+        DNSSEC: unsigned
+        URL of the ICANN WHOIS Data Problem Reporting System:
+
